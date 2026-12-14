@@ -1,0 +1,42 @@
+{
+  "name": "grainproof",
+  "version": "0.1.0",
+  "description": "Prove whether a SQL aggregate survives join fan-out — with data, not with lint rules.",
+  "type": "module",
+  "bin": {
+    "grainproof": "bin/grainproof.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "ARCHITECTURE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "sync": "node scripts/sync.mjs",
+    "check:readme": "node scripts/check-readme.mjs",
+    "mutate": "node scripts/mutate.mjs",
+    "stress": "node scripts/stress.mjs",
+    "crosscheck": "node scripts/crosscheck.mjs",
+    "demo": "node scripts/demo.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "sql",
+    "fan-out",
+    "data-quality",
+    "aggregate",
+    "grain",
+    "audit"
+  ],
+  "license": "MIT",
+  "author": "LanYangYangCN",
+  "dependencies": {}
+}

@@ -140,6 +140,11 @@ SQL 文本、DDL、约束一字未改。变的是「每个订单有几个商品�
 所以同一段 SQL、同一份 schema，换一份数据，答案从「对」变成「错」。
 sqlsure 只能在查询前说「有扇出，危险」；本项目跑一遍数据后能说「这份数据上它恰好是对的，但没有任何东西保证明天还是」。
 
+这不是推测，是它自己的规则表写着的：`FANOUT` / `CHASM` 是 **error**，`WEIGHTED_AVG`（"AVG/MEDIAN/STDDEV/percentile
+re-weighted by fan-out"）只能是 **warning** —— 因为静态分析看不见 `f_p`，只能报「可疑」。
+它把这件事写得很清楚：`UNDECLARED_JOIN` 那条 warning 的说明是 **"unverifiable ≠ safe"**。
+本项目要做的事就是把「unverifiable」这一格变成可判定的。
+
 `npm run demo` 就是把这句话跑成证据：DDL 与 SQL 一字未改，只换数据，AVG 的判定从 12/12 等于真值翻成 12/12 偏离。
 
 > 同名提示：`CaptainSanskar4U/StockProof-Warehouse-Aduit`（0★）的仓库描述也叫 GrainProof，是数据仓库审计项目，与本项目无关。
